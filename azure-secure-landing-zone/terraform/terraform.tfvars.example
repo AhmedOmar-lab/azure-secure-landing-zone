@@ -1,0 +1,24 @@
+environment          = "dev"
+location             = "westeurope"
+resource_group_name  = "rg-landingzone-dev"
+
+address_space = ["10.20.0.0/16"]
+
+subnet_config = {
+  app        = "10.20.1.0/24"
+  data       = "10.20.2.0/24"
+  management = "10.20.3.0/24"
+}
+
+# Replace with real Entra ID object IDs before applying
+landing_zone_operators   = ["00000000-0000-0000-0000-000000000001"]
+key_vault_secrets_readers = ["00000000-0000-0000-0000-000000000002"]
+
+log_retention_days = 90
+
+tags = {
+  project     = "secure-landing-zone"
+  managed_by  = "terraform"
+  environment = "dev"
+  owner       = "cloud-infrastructure-team"
+}
